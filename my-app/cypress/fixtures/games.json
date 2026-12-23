@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1",
+    "title": "Hollow Knight",
+    "platform": "PC",
+    "status": "completed",
+    "rating": 5,
+    "coverUrl": null,
+    "notes": "Fantastiskt"
+  },
+  {
+    "id": "2",
+    "title": "Elden Ring",
+    "platform": "PS5",
+    "status": "playing",
+    "rating": 4,
+    "coverUrl": null,
+    "notes": null
+  }
+]
