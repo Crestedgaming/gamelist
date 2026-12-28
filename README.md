@@ -179,6 +179,13 @@ React Router is used for navigation, including dynamic routes for individual gam
 
 ---
 
+
+## testing
+
+I have run a few e2e cypress tests on:
+
+- 
+
 ## 📚 What I Learned
 
 During this project, I practiced:
