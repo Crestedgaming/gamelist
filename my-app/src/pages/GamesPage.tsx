@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import type { FilterStatus, Game } from "../types";
-import { API_URL } from "../api";
 import GameCard from "../components/GameCard";
 import GameFilter from "../components/GameFilter";
 import { getGamesUrl } from "../utils/getGamesUrl";
