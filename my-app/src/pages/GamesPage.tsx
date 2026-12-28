@@ -3,6 +3,7 @@ import type { FilterStatus, Game } from "../types";
 import { API_URL } from "../api";
 import GameCard from "../components/GameCard";
 import GameFilter from "../components/GameFilter";
+import { getGamesUrl } from "../utils/getGamesUrl";
 
 
 
@@ -16,10 +17,7 @@ const GamesPage = () => {
       try {
         setIsLoading(true);
         setError(null);
-const url =
-  status === "all"
-    ? `${API_URL}/games`
-    : `${API_URL}/games?status=${status}`;
+const url = getGamesUrl(status);
 
 const response = await fetch(url);
         if (!response.ok) {
