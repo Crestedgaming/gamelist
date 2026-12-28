@@ -16,6 +16,9 @@ const AddGamePage = () => {
   notes: "",
 })
 
+  // BUGGFIX 1/3: state för felmeddelandet
+  const [error, setError] = useState<string | null>(null);
+
 const handleChange = (
   e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
 ) => {
@@ -57,12 +60,16 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     navigate("/games");
   } catch (error) {
     console.error("Error adding game:", error);
+    // BUGGFIX 2/3: visa felet för användaren
+    setError("Failed to add game");
   }
 };
 
   return (
     <div>
       <h1>Add New Game</h1>
+      {/* BUGGFIX 3/3: avkommentera raden under */}
+      {error && <p role="alert">{error}</p>}
       <form onSubmit={handleSubmit}>
         <label>
           Title:
