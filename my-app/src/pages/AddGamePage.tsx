@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { API_URL } from "../api";
 import { useNavigate } from "react-router";
+import { formToGame } from "../utils/formToGame";
 
 const AddGamePage = () => {
 
@@ -36,14 +37,9 @@ const handleChange = (
 const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
 
-  const newGame = {
-    ...form,
-    rating: form.rating === "" ? null : Number(form.rating),
-    coverUrl: form.coverUrl || null,
-    notes: form.notes || null,
-  };
-
   try {
+    const newGame = formToGame(form);
+
     const response = await fetch(`${API_URL}/games`, {
       method: "POST",
       headers: {

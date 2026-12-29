@@ -186,6 +186,29 @@ I have run a few e2e cypress tests on:
 
 - 
 
+### Bug found with unit tests
+
+**Failing tests** (in `my-app/__tests__/formToGame.test.js`):
+
+- `throws if rating is not a number`
+- `throws if rating is above 5`
+
+Both failed with `AssertionError: expected [Function] to throw an error`.
+
+**Problem:** `formToGame` accepted invalid ratings. The rating `"abc"` became `NaN`, and `"10"` was allowed even though the highest rating is 5.
+
+**Fix:** `formToGame` now throws `Invalid rating` if the rating is not a number between 0 and 5. An empty rating is still allowed and becomes `null`. In `AddGamePage`, the call to `formToGame` was moved inside the `try` block, so the user sees an error message if it throws.
+
+**Result:** All unit tests pass after the fix.
+
+Run the unit tests from `my-app`:
+
+```bash
+npx vitest run --project unit
+```
+
+---
+
 ## 📚 What I Learned
 
 During this project, I practiced:
