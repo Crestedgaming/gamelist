@@ -219,15 +219,27 @@ Use `npm run cy:open` to watch the E2E tests in the browser instead.
 
 ### Test table
 
-| Test file | Type | What is tested | What is mocked |
-|---|---|---|---|
-| `getGamesUrl.test.js` | Unit | The URL has no status query when the filter is "all" | Nothing |
-| `formToGame.test.js` | Unit | Rating becomes a number, empty fields become `null`, invalid ratings throw an error | Nothing |
-| `GamesPage.test.jsx` | Integration | The list shows games from the API | `fetch` |
-| `GamesPage.test.jsx` | Integration | An error message is shown when the API fails | `fetch` |
-| `AddGamePage.test.jsx` | Integration | The form sends the new game with POST and returns to the list | `fetch` and `useNavigate` |
-| `questlog.cy.js` | E2E | Game list, status filter, adding a game, required fields and the 404 page | API requests via `cy.intercept` |
-| `questlog.cy.js` | E2E | Error messages on server error 500, when loading and saving games | API requests via `cy.intercept` |
+#### Unit tests
+
+| Test file | What is tested | Mocks |
+|---|---|---|
+| `getGamesUrl.test.js` | The URL has no status query when the filter is `"all"` | None |
+| `formToGame.test.js` | Ratings become numbers or `null`; invalid ratings throw an error | None |
+
+#### Integration tests
+
+| Test file | What is tested | Mocks |
+|---|---|---|
+| `GamesPage.test.jsx` | Displays games from the API | `fetch` |
+| `GamesPage.test.jsx` | Displays an error message when the API fails | `fetch` |
+| `AddGamePage.test.jsx` | Sends a new game with `POST` and returns to the game list | `fetch` and `useNavigate` |
+
+#### E2E tests
+
+| Test file | What is tested | Mocks |
+|---|---|---|
+| `questlog.cy.js` | Game list, status filter, adding a game, required fields and the 404 page | API requests via `cy.intercept` |
+| `questlog.cy.js` | Error messages for server 500 responses when loading and saving games | API requests via `cy.intercept` |
 
 ### Bug found with unit tests
 
@@ -256,7 +268,7 @@ Both failed with `AssertionError: expected [Function] to throw an error`.
 
 **Integration tests:**
 
-<!-- TODO: replace with a new screenshot showing all 3 integration tests -->
+
 ![GamesPage integration test passing](./docs/testing/integration.png)
 
 ### Reflection
