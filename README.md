@@ -179,12 +179,103 @@ React Router is used for navigation, including dynamic routes for individual gam
 
 ---
 
+## 🧪 Testing
 
-## testing
+Unit and integration tests are written with **Vitest** and **React Testing Library**. E2E tests are written with **Cypress**.
 
-I have run a few e2e cypress tests on:
+### How to run the tests
 
-- 
+Run all commands from `my-app`, after `npm install`.
+
+**All unit and integration tests:**
+
+```bash
+npx vitest run --project unit
+```
+
+**Only the unit tests:**
+
+```bash
+npx vitest run --project unit formToGame getGamesUrl
+```
+
+**Only the integration tests:**
+
+```bash
+npx vitest run --project unit GamesPage AddGamePage
+```
+
+**E2E tests** (start the app first, then run Cypress in a second terminal):
+
+```bash
+npm run dev
+```
+
+```bash
+npx cypress run --e2e
+```
+
+Use `npm run cy:open` to watch the E2E tests in the browser instead.
+
+### Test table
+
+#### Unit tests
+
+| Test file | What is tested | Mocks |
+|---|---|---|
+| `getGamesUrl.test.js` | The URL has no status query when the filter is `"all"` | None |
+| `formToGame.test.js` | Ratings become numbers or `null`; invalid ratings throw an error | None |
+
+#### Integration tests
+
+| Test file | What is tested | Mocks |
+|---|---|---|
+| `GamesPage.test.jsx` | Displays games from the API | `fetch` |
+| `GamesPage.test.jsx` | Displays an error message when the API fails | `fetch` |
+| `AddGamePage.test.jsx` | Sends a new game with `POST` and returns to the game list | `fetch` and `useNavigate` |
+
+#### E2E tests
+
+| Test file | What is tested | Mocks |
+|---|---|---|
+| `questlog.cy.js` | Game list, status filter, adding a game, required fields and the 404 page | API requests via `cy.intercept` |
+| `questlog.cy.js` | Error messages for server 500 responses when loading and saving games | API requests via `cy.intercept` |
+
+### Bug found with unit tests
+
+**Failing tests** (in `my-app/__tests__/formToGame.test.js`):
+
+- `throws if rating is not a number`
+- `throws if rating is above 5`
+
+Both failed with `AssertionError: expected [Function] to throw an error`.
+
+![Two failing formToGame tests](./docs/testing/failing-test-formToGame-test.png)
+
+**Cause:** `formToGame` accepted invalid ratings. The rating `"abc"` became `NaN`, and `"10"` was allowed even though the highest rating is 5.
+
+**Fix:** `formToGame` now throws `Invalid rating` if the rating is not a number between 0 and 5. An empty rating is still allowed and becomes `null`. In `AddGamePage`, the call to `formToGame` was moved inside the `try` block, so the user sees an error message if it throws.
+
+**Result:** All `formToGame` tests pass after the fix.
+
+![All formToGame tests passing after the fix](./docs/testing/all-test-pass.png)
+
+### Passing test suites
+
+**Unit tests:** `getGamesUrl` (the `formToGame` tests are shown above)
+
+![getGamesUrl unit test passing](./docs/testing/getGameUrl-test.png)
+
+**Integration tests:**
+
+
+![GamesPage integration test passing](./docs/testing/integration.png)
+
+### Reflection
+
+Mocking is useful when a test would otherwise depend on something I don't control such as the network or the data in the API. By mocking `fetch` my test are faster and more consistent and also does not add in any unnecessary test games into my actual project. It also let me test situations that are hard to trigger on purpose, such as the API failing. Mocking is not suitable for simple functions like `formToGame`, because then I would be testing the mock instead of my own code. Too much mocking is also a risk because if the real API changes, my mocked tests can still pass even though the app is broken. I used Claude as an AI assistant to suggest what to test, explain errors and find gaps in my code. AI made some of the work faster and helped with suggestions for what to write tests on.
+
+---
 
 ## 📚 What I Learned
 
